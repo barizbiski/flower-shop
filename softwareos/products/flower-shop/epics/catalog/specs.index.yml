@@ -11,3 +11,13 @@ specs:
       - directus/**
       - .env.example
       - Directus admin (:8055)
+  - folder: 2026-11-29-browse
+    slug: browse
+    status: shaped
+    branch: feat/catalog/browse
+    covers:
+      - /bouquets
+      - apps/frontend/src/features/catalog/**
+      - apps/frontend/src/lib/cms/**
+      - packages/shared/src/catalog/catalog.types.ts
+      - apps/frontend/.env.example
