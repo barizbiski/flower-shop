@@ -6,7 +6,7 @@ import type { IssuedSession } from '../shared/auth.types.js';
 import { hashPassword } from '../shared/helpers/password.js';
 import { SessionsRepository } from '../shared/sessions.repo.js';
 import { EmailTakenError, UsersRepository } from '../shared/users.repo.js';
-import type { RegisterInput } from './register.types.js';
+import type { RegisterDto } from './register.dto.js';
 
 @Injectable()
 export class RegisterService {
@@ -17,7 +17,7 @@ export class RegisterService {
   ) {}
 
   /** Creates the user and their first refresh session in one transaction. */
-  async register({ name, email, phone, password }: RegisterInput): Promise<IssuedSession> {
+  async register({ name, email, phone, password }: RegisterDto): Promise<IssuedSession> {
     const passwordHash = await hashPassword(password);
     try {
       return await this.db.transaction(async (client) => {

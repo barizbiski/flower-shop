@@ -46,7 +46,7 @@ describe('POST /api/auth/login', () => {
 
     expect(res.status).toBe(200);
     expect(res.body).toEqual({
-      user: { id: expect.any(String), name: 'Dana Levi', email: 'dana.levi@example.com', phone: '+972501234567' },
+      user: { id: expect.any(String), name: 'Dana Levi', email: 'dana.levi@example.com', phone: '0501234567' },
     });
 
     const cookie = accessCookie(res)!;
@@ -125,7 +125,7 @@ describe('POST /api/auth/login', () => {
   // The limiter lives for the whole file's app, so rate-limit tests each use their own email.
   it('returns 429 after 5 failures for the same email + IP, even with the right password', async () => {
     const email = 'blocked@example.com';
-    await registerUser(t, { email, phone: '+972502222222' });
+    await registerUser(t, { email, phone: '0502222222' });
     for (let i = 0; i < 5; i++) {
       expect((await login(t, { email, password: 'wrong password' })).status).toBe(401);
     }
@@ -152,7 +152,7 @@ describe('POST /api/auth/login', () => {
   // AC5
   it('resets the failure count after a successful login', async () => {
     const email = 'reset@example.com';
-    await registerUser(t, { email, phone: '+972501111111' });
+    await registerUser(t, { email, phone: '0501111111' });
     for (let i = 0; i < 4; i++) await login(t, { email, password: 'wrong password' });
     expect((await login(t, { email, password: validUser.password })).status).toBe(200);
 

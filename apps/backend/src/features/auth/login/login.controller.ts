@@ -3,12 +3,11 @@ import { Body, Controller, Get, HttpCode, Inject, Post, Req, Res, UseGuards } fr
 import type { Request, Response } from 'express';
 import { APP_CONFIG, type AppConfig } from '../../../app.config.js';
 import { HttpError } from '../../../common/http/errors.js';
-import { parseBodyOrThrow } from '../../../common/validation/parse-body-or-throw.js';
 import { CurrentUserId } from '../shared/current-user-id.decorator.js';
 import { JwtAuthGuard } from '../shared/jwt-auth.guard.js';
 import { clearAuthCookies } from '../shared/access-cookie.js';
 import { TokenIssuer } from '../shared/token-issuer.service.js';
-import { loginSchema } from './login.schema.js';
+import { LoginDto } from './login.dto.js';
 import { LoginService } from './login.service.js';
 
 /** Login, token refresh, logout and the current user. Origin (CSRF) is checked globally by OriginGuard. */
@@ -23,12 +22,11 @@ export class LoginController {
   @Post(AUTH_ENDPOINTS.login)
   @HttpCode(200)
   async login(
-    @Body() body: unknown,
+    @Body() body: LoginDto,
     @Req() req: Request,
     @Res({ passthrough: true }) res: Response,
   ): Promise<AuthResponse> {
-    const input = parseBodyOrThrow(loginSchema, body);
-    const session = await this.loginService.login(input, {
+    const session = await this.loginService.login(body, {
       ip: req.ip ?? '',
       currentSessionToken: await this.tokens.sessionTokenFrom(req),
     });

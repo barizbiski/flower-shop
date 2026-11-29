@@ -7,7 +7,14 @@ export const PASSWORD_MIN_LENGTH = 8;
 export const PASSWORD_MAX_LENGTH = 128;
 
 export const NAME_MAX_LENGTH = 100;
+/**
+ * Words of letters (any language) with a single space between them. A hyphen, apostrophe or geresh
+ * may join letters inside a word (Jean-Luc, ז'ק). No digits, other symbols or double spaces.
+ */
+export const NAME_RE = /^\p{L}+(?:['׳-]\p{L}+)*(?: \p{L}+(?:['׳-]\p{L}+)*)*$/u;
 
-export const PHONE_RE = /^\+?\d{9,15}$/;
-/** Spaces and dashes users type in phone numbers; stripped before validating. */
-export const PHONE_SEPARATORS_RE = /[\s-]/g;
+/** Exactly 10 digits: no letters, spaces, dashes or +. */
+export const PHONE_RE = /^\d{10}$/;
+
+/** A value with no whitespace anywhere (email, sign-up password). */
+export const NO_WHITESPACE_RE = /^\S*$/;

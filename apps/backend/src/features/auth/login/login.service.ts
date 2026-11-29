@@ -9,7 +9,8 @@ import { SessionsRepository } from '../shared/sessions.repo.js';
 import { UsersRepository } from '../shared/users.repo.js';
 import { LoginRateLimiter } from './login-rate-limiter.js';
 import { DUMMY_PASSWORD_HASH } from './login.constants.js';
-import type { LoginContext, LoginInput } from './login.types.js';
+import type { LoginDto } from './login.dto.js';
+import type { LoginContext } from './login.types.js';
 
 const unauthenticated = () => new HttpError(401, ERROR_CODES.UNAUTHENTICATED, AUTH_MESSAGES.unauthenticated);
 
@@ -26,7 +27,7 @@ export class LoginService {
    * Checks the credentials and opens a new session. Unknown email and wrong password fail the
    * same way, in the same time (the dummy hash is verified when there's no user).
    */
-  async login({ email, password }: LoginInput, { ip, currentSessionToken }: LoginContext): Promise<IssuedSession> {
+  async login({ email, password }: LoginDto, { ip, currentSessionToken }: LoginContext): Promise<IssuedSession> {
     const limitKey = LoginRateLimiter.key(ip, email);
     if (this.limiter.isBlocked(limitKey)) {
       throw new HttpError(429, ERROR_CODES.RATE_LIMITED, LOGIN_MESSAGES.rateLimited);

@@ -12,8 +12,8 @@ export const LEGACY_REFRESH_COOKIE = 'refresh_token';
 export const validUser = {
   name: 'Dana Levi',
   email: '  Dana.Levi@Example.COM ',
-  phone: '+972 50-123-4567',
-  password: 'correct horse',
+  phone: '0501234567',
+  password: 'correct-horse',
 };
 
 interface PostOptions {
