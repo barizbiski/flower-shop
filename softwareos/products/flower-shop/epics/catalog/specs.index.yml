@@ -21,3 +21,11 @@ specs:
       - apps/frontend/src/lib/cms/**
       - packages/shared/src/catalog/catalog.types.ts
       - apps/frontend/.env.example
+  - folder: 2026-11-29-filters
+    slug: filters
+    status: shaped
+    branch: feat/catalog/filters
+    covers:
+      - apps/frontend/src/features/catalog/filters/**
+      - packages/shared/src/catalog/budget.ts
+      - /bouquets?budget=&color= (query params)
