@@ -14,3 +14,4 @@ export {
 } from './auth/auth.constants.js';
 export { LOGIN_MESSAGES, REGISTER_MESSAGES } from './auth/auth.messages.js';
 export type { AuthResponse, PublicUser } from './auth/auth.types.js';
+export type { Bouquet, Occasion } from './catalog/catalog.types.js';

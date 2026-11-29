@@ -1,7 +1,7 @@
 # Browse — ready-made bouquet catalog page
 
 > Epic: ../../epic.md
-> Status: shaped
+> Status: in-progress
 > Branch: feat/catalog/browse
 > Covers: /bouquets, apps/frontend/src/features/catalog/**, apps/frontend/src/lib/cms/**, packages/shared/src/catalog/catalog.types.ts, apps/frontend/.env.example
 
@@ -24,7 +24,7 @@ artboard "Catalog – Ready-made bouquets" (see references.md); only the parts t
 
 ## Acceptance Criteria
 
-1. AC1: `/bouquets` opens without logging in, and the Header has a "Bouquets" link to it.
+1. AC1: `/bouquets` opens without logging in. The Header is unchanged (no "Bouquets" link — the design has none).
 2. AC2: The page lists every `published` bouquet from Directus, in the owner's `sort` order (then by
    name). Draft and archived bouquets never appear.
 3. AC3: Each card shows the cover image (served through a Directus `/assets` resize transform), the
@@ -69,10 +69,11 @@ artboard "Catalog – Ready-made bouquets" (see references.md); only the parts t
   subtitle; loading / empty / error states using the existing `Heading` and `Alert` components) and
   `BouquetCard.tsx` (square image area, "Sold out" pill on the image, name + price row, clamped
   description, "Perfect for"). Price formatting and copy in `catalog.utils.ts` / `catalog.constants.ts`,
-  following the auth feature folders' layout. Tailwind tokens from `index.css` (`font-display`, `ink`,
-  `muted`, `line-soft`, `wine`).
-- **Routing** — add `bouquets: '/bouquets'` to `constants/routes.ts`, a route in `App.tsx`, and a
-  "Bouquets" link in `components/layout/Header.tsx` (shared files, not owned by this spec).
+  following the auth feature folders' layout. Styling copies the design's catalog artboard exactly:
+  `#EEF2EC` page header, uppercase `#2F5D46` eyebrow, 52px display title, cards with a `#E3E6E1` border
+  and the design's soft image tints (`CARD_TINTS`, cycled per card).
+- **Routing** — add `bouquets: '/bouquets'` to `constants/routes.ts` and a route in `App.tsx` (shared
+  files, not owned by this spec). No Header link.
 
 ## Out of Scope
 
@@ -95,3 +96,4 @@ artboard "Catalog – Ready-made bouquets" (see references.md); only the parts t
 | Date | Author | Type | Change | Ref |
 |---|---|---|---|---|
 | 2026-11-29 | barizbiski | created | Initial shaping | — |
+| 2026-11-29 | barizbiski | change | No "Bouquets" link in the Header (AC1); page and card styling matched exactly to the design's catalog artboard | T6, T7, T8 |

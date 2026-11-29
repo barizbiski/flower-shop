@@ -13,7 +13,7 @@ specs:
       - Directus admin (:8055)
   - folder: 2026-11-29-browse
     slug: browse
-    status: shaped
+    status: in-progress
     branch: feat/catalog/browse
     covers:
       - /bouquets
