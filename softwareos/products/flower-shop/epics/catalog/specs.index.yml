@@ -23,7 +23,7 @@ specs:
       - apps/frontend/.env.example
   - folder: 2026-11-29-filters
     slug: filters
-    status: shaped
+    status: in-progress
     branch: feat/catalog/filters
     covers:
       - apps/frontend/src/features/catalog/filters/**

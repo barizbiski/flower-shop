@@ -7,6 +7,21 @@ export interface CmsOccasion {
   slug: string;
 }
 
+export interface CmsColor {
+  id: number;
+  name: string;
+  slug: string;
+  /** CSS hex color, e.g. "#F5A3B7". */
+  hex: string;
+}
+
+/** Junction row of the bouquets ↔ colors many-to-many. */
+export interface CmsBouquetColor {
+  id: number;
+  bouquets_id: number | CmsBouquet;
+  colors_id: number | CmsColor;
+}
+
 /** Junction row of the bouquets ↔ occasions many-to-many. */
 export interface CmsBouquetOccasion {
   id: number;
@@ -25,12 +40,15 @@ export interface CmsBouquet {
   /** Directus file id. */
   cover_image: string | null;
   sort: number | null;
+  colors: number[] | CmsBouquetColor[];
   occasions: number[] | CmsBouquetOccasion[];
 }
 
 /** Collections the web client reads, keyed by Directus collection name. */
 export interface CatalogSchema {
   bouquets: CmsBouquet[];
+  bouquets_colors: CmsBouquetColor[];
   bouquets_occasions: CmsBouquetOccasion[];
+  colors: CmsColor[];
   occasions: CmsOccasion[];
 }

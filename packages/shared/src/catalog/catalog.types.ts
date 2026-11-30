@@ -5,6 +5,15 @@ export interface Occasion {
   slug: string;
 }
 
+/** A bouquet color (e.g. Pink), managed by the owner in Directus. */
+export interface Color {
+  id: number;
+  name: string;
+  slug: string;
+  /** CSS hex color for the swatch, e.g. "#F5A3B7". */
+  hex: string;
+}
+
 /** A published ready-made bouquet as the web client shows it. */
 export interface Bouquet {
   id: number;

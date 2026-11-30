@@ -1,7 +1,7 @@
 # Filters — budget and color on the catalog
 
 > Epic: ../../epic.md
-> Status: shaped
+> Status: in-progress
 > Branch: feat/catalog/filters
 > Covers: apps/frontend/src/features/catalog/filters/**, packages/shared/src/catalog/budget.ts, /bouquets?budget=&color= (query params)
 
@@ -42,8 +42,9 @@ replaced by Color (the brief keeps occasion in the guided questionnaire only).
 ## Technical Approach
 
 - **Shared constant** `packages/shared/src/catalog/budget.ts`: `BUDGET_TIERS` = `[{ max: 180, label: 'Up to ₪180' }, …250, …350]`
-  plus an `ANY_BUDGET` label; exported from `packages/shared/src/index.ts` so the guided questionnaire can reuse it.
-- **Filter state** `features/catalog/filters/catalogFilters.ts` (pure functions):
+  plus an `ANY_BUDGET_LABEL`; exported from `packages/shared/src/index.ts` so the guided questionnaire can reuse it.
+- **Filter state** `features/catalog/filters/filters.utils.ts` (pure functions; not `catalogFilters.ts`, which
+  would differ from `CatalogFilters.tsx` only by case and break imports on case-insensitive file systems):
   - `parseFilters(searchParams)` → `{ budget: number | null, color: string | null }`; rejects values not in
     `BUDGET_TIERS` / not a slug shape.
   - `toSearchParams(filters)`: omits defaults.
@@ -52,12 +53,19 @@ replaced by Color (the brief keeps occasion in the guided questionnaire only).
 - **Hook** `useCatalogFilters.ts`: wraps React Router `useSearchParams`; `setBudget`, `setColor` and `clear`
   update the URL with `replace: true` (no history spam).
 - **Colors** `colors.api.ts`: `fetchColors()` → `GET /items/colors?fields=name,slug,hex&sort=name`
-  through browse's Directus client.
+  through browse's Directus client. Adds `CmsColor` / `CmsBouquetColor` and the `colors` relation to browse's
+  `lib/cms/cms.types.ts`, and a shared `Color` type next to `Occasion` in `packages/shared/src/catalog/catalog.types.ts`.
+  `useColors.ts` loads them once for the page (`null` while loading, `[]` on failure).
 - **UI**: `FilterChipRow.tsx` (label + chip buttons, `aria-pressed`), `CatalogFilters.tsx` (Budget row,
-  Color row with swatches, "Showing N bouquets"), `EmptyFilterResult.tsx` (message + Clear filters).
-  Tailwind, styles from the demo (pill chips, selected = dark fill).
-- **Wiring**: browse's `BouquetsPage` renders `<CatalogFilters>` above the grid and passes
-  `toDirectusFilter(filters)` into its bouquets fetch (the one browse-owned file this spec edits).
+  Color row with swatches from a `colors` prop, "Showing N bouquets"), `EmptyFilterResult.tsx` (message +
+  Clear filters, using the shared `Button`). Tailwind, styles from the demo (pill chips, selected = dark fill).
+- **Wiring** (browse-owned files, besides the type additions above):
+  - `catalog.api.ts`: `fetchBouquets(filter?)` passes the Directus filter to `readItems`.
+  - `useBouquets.ts`: `useBouquets(filter?)` refetches when the filter's content changes, keeps the previous
+    bouquets on screen meanwhile, and drops responses for a filter that has since changed.
+  - `BouquetsPage.tsx`: renders `<CatalogFilters>` above the grid and `<EmptyFilterResult>` when filters
+    match nothing (browse's own empty message stays for an empty catalog). A well-formed color slug the
+    owner doesn't have falls back to "All" and is removed from the URL once the colors have loaded (AC5).
 
 ## Out of Scope
 
@@ -77,3 +85,5 @@ replaced by Color (the brief keeps occasion in the guided questionnaire only).
 |---|---|---|---|---|
 | 2026-11-29 | barizbiski | created | Initial shaping | — |
 | 2026-11-29 | barizbiski | change | Aligned with the browse spec: page route `/catalog` → `/bouquets`, `CatalogPage` → `BouquetsPage` | — |
+| 2026-11-29 | barizbiski | change | Filter logic file named `filters.utils.ts` (case clash with `CatalogFilters.tsx`); color types added to browse's `cms.types.ts` and shared `catalog.types.ts` | T3, T5 |
+| 2026-11-29 | barizbiski | change | Wiring: `useColors` hook (CatalogFilters takes `colors` as a prop); `fetchBouquets`/`useBouquets` take the filter; unknown color slugs fall back to "All"; status → in-progress | T9 |

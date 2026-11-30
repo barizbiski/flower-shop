@@ -14,4 +14,5 @@ export {
 } from './auth/auth.constants.js';
 export { LOGIN_MESSAGES, REGISTER_MESSAGES } from './auth/auth.messages.js';
 export type { AuthResponse, PublicUser } from './auth/auth.types.js';
-export type { Bouquet, Occasion } from './catalog/catalog.types.js';
+export { ANY_BUDGET_LABEL, BUDGET_TIERS, type BudgetTier } from './catalog/budget.js';
+export type { Bouquet, Color, Occasion } from './catalog/catalog.types.js';
