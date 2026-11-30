@@ -29,3 +29,12 @@ specs:
       - apps/frontend/src/features/catalog/filters/**
       - packages/shared/src/catalog/budget.ts
       - /bouquets?budget=&color= (query params)
+  - folder: 2026-11-30-images
+    slug: images
+    status: shaped
+    branch: feat/catalog/images
+    covers:
+      - directus/images/**
+      - directus/scripts/images.mjs
+      - directus/scripts/seed.mjs (demo catalog data)
+      - package.json (cms:images)
