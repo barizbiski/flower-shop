@@ -25,3 +25,9 @@
 ## Verification
 
 - [ ] T10 Run QA against acceptance criteria (qa skill)
+
+## PR review follow-ups
+
+- [x] T11 useBouquets: `refreshing` state — dim the grid, `aria-busy`, blank count while a new filter loads
+- [x] T12 BouquetsPage: memoize the Directus filter with useMemo (replaces the JSON.stringify key)
+- [x] T13 index.css @theme: catalog green tokens; replace hard-coded hex in catalog components

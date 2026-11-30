@@ -29,7 +29,7 @@ export function CatalogFilters({ filters, colors, onBudgetChange, onColorChange,
     <div className="flex flex-col gap-4">
       <FilterChipRow label={FILTERS_COPY.budget} options={BUDGET_OPTIONS} selected={filters.budget} onSelect={onBudgetChange} />
       <FilterChipRow label={FILTERS_COPY.color} options={colorOptions} selected={filters.color} onSelect={onColorChange} />
-      <p role="status" className="m-0 mt-1 min-h-5 text-sm text-[#5B6660]">
+      <p role="status" className="m-0 mt-1 min-h-5 text-sm text-sage">
         {count !== null && FILTERS_COPY.showing(count)}
       </p>
     </div>

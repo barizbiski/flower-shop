@@ -61,8 +61,9 @@ replaced by Color (the brief keeps occasion in the guided questionnaire only).
   Clear filters, using the shared `Button`). Tailwind, styles from the demo (pill chips, selected = dark fill).
 - **Wiring** (browse-owned files, besides the type additions above):
   - `catalog.api.ts`: `fetchBouquets(filter?)` passes the Directus filter to `readItems`.
-  - `useBouquets.ts`: `useBouquets(filter?)` refetches when the filter's content changes, keeps the previous
-    bouquets on screen meanwhile, and drops responses for a filter that has since changed.
+  - `useBouquets.ts`: `useBouquets(filter?)` refetches when the (memoized) filter changes, keeps the previous
+    bouquets on screen meanwhile with `refreshing: true` (grid dimmed, `aria-busy`, count blank), and drops
+    responses for a filter that has since changed.
   - `BouquetsPage.tsx`: renders `<CatalogFilters>` above the grid and `<EmptyFilterResult>` when filters
     match nothing (browse's own empty message stays for an empty catalog). A well-formed color slug the
     owner doesn't have falls back to "All" and is removed from the URL once the colors have loaded (AC5).
@@ -87,3 +88,4 @@ replaced by Color (the brief keeps occasion in the guided questionnaire only).
 | 2026-11-29 | barizbiski | change | Aligned with the browse spec: page route `/catalog` → `/bouquets`, `CatalogPage` → `BouquetsPage` | — |
 | 2026-11-29 | barizbiski | change | Filter logic file named `filters.utils.ts` (case clash with `CatalogFilters.tsx`); color types added to browse's `cms.types.ts` and shared `catalog.types.ts` | T3, T5 |
 | 2026-11-29 | barizbiski | change | Wiring: `useColors` hook (CatalogFilters takes `colors` as a prop); `fetchBouquets`/`useBouquets` take the filter; unknown color slugs fall back to "All"; status → in-progress | T9 |
+| 2026-11-30 | barizbiski | change | PR review: refreshing state (dimmed grid, `aria-busy`, blank count while loading); filter memoized with `useMemo` instead of a `JSON.stringify` key; catalog greens moved to `@theme` tokens | T11–T13 |

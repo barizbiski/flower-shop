@@ -31,7 +31,7 @@ export function BouquetCard({ bouquet, tint }: BouquetCardProps) {
   const occasions = bouquet.occasions.map((o) => o.name).join(', ');
 
   return (
-    <article className="flex w-full flex-col overflow-hidden rounded-[22px] border border-[#E3E6E1] bg-white">
+    <article className="flex w-full flex-col overflow-hidden rounded-[22px] border border-sage-soft bg-white">
       <div className="relative flex aspect-square items-center justify-center" style={{ background: tint }}>
         {bouquet.coverImage ? (
           <img
@@ -41,12 +41,12 @@ export function BouquetCard({ bouquet, tint }: BouquetCardProps) {
             className={`h-[88%] w-[88%] object-contain mix-blend-multiply ${soldOut ? 'opacity-50' : ''}`}
           />
         ) : (
-          <span className="text-[#B9C2BC]">
+          <span className="text-sage-line">
             <FlowerIcon />
           </span>
         )}
         {soldOut && (
-          <span className="absolute top-3.5 left-3.5 rounded-full bg-[#1E2B24] px-2.5 py-1.5 text-xs font-semibold text-white">
+          <span className="absolute top-3.5 left-3.5 rounded-full bg-forest px-2.5 py-1.5 text-xs font-semibold text-white">
             {CATALOG_COPY.soldOut}
           </span>
         )}
@@ -57,10 +57,10 @@ export function BouquetCard({ bouquet, tint }: BouquetCardProps) {
           <span className="text-lg font-bold whitespace-nowrap">{formatPrice(bouquet.price)}</span>
         </div>
         {bouquet.description && (
-          <p className="m-0 line-clamp-3 text-[15px] leading-normal text-[#5B6660]">{bouquet.description}</p>
+          <p className="m-0 line-clamp-3 text-[15px] leading-normal text-sage">{bouquet.description}</p>
         )}
         {occasions && (
-          <p className="m-0 text-[13px] font-semibold text-[#2F5D46]">
+          <p className="m-0 text-[13px] font-semibold text-forest-accent">
             {CATALOG_COPY.perfectFor} {occasions}
           </p>
         )}

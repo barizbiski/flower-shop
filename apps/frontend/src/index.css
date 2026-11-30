@@ -13,6 +13,16 @@
   --color-line: #d8ccc8;
   --color-line-soft: #efe7e3;
   --color-error: #a3243f;
+
+  /* Catalog greens (the design's "Bouquets" artboard). */
+  --color-forest: #1e2b24; /* headings, body text, selected chip */
+  --color-forest-muted: #46524b; /* intro copy, filter labels */
+  --color-forest-accent: #2f5d46; /* eyebrow, "Perfect for" line */
+  --color-sage: #5b6660; /* secondary text: counts, descriptions, loading */
+  --color-sage-line: #b9c2bc; /* dashed empty-state borders, placeholder icon */
+  --color-sage-border: #d5dad6; /* unselected chip border */
+  --color-sage-soft: #e3e6e1; /* card border */
+  --color-mist: #eef2ec; /* catalog hero background */
 }
 
 body {

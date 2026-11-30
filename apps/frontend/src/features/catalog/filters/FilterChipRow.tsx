@@ -25,7 +25,7 @@ export function FilterChipRow<T extends string | number | null>({ label, options
 
   return (
     <div role="group" aria-labelledby={labelId} className="flex flex-wrap items-center gap-2.5">
-      <span id={labelId} className="w-[90px] text-sm font-semibold text-[#46524B]">
+      <span id={labelId} className="w-[90px] text-sm font-semibold text-forest-muted">
         {label}
       </span>
       {options.map((option) => {
@@ -36,10 +36,10 @@ export function FilterChipRow<T extends string | number | null>({ label, options
             type="button"
             aria-pressed={isSelected}
             onClick={() => onSelect(option.value)}
-            className={`inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border-[1.5px] px-[18px] font-sans text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E2B24] ${
+            className={`inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border-[1.5px] px-[18px] font-sans text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest ${
               isSelected
-                ? 'border-[#1E2B24] bg-[#1E2B24] text-white'
-                : 'border-[#D5DAD6] bg-white text-[#1E2B24] hover:border-[#1E2B24]'
+                ? 'border-forest bg-forest text-white'
+                : 'border-sage-border bg-white text-forest hover:border-forest'
             }`}
           >
             {option.swatch && (
