@@ -11,8 +11,8 @@ function renderSignup(url = '/signup') {
 async function fillValid(user = userEvent.setup()) {
   await user.type(screen.getByLabelText('Full name'), 'Dana Levi');
   await user.type(screen.getByLabelText('Email'), 'dana@example.com');
-  await user.type(screen.getByLabelText('Phone'), '050-123-4567');
-  await user.type(screen.getByLabelText('Password'), 'correct horse');
+  await user.type(screen.getByLabelText('Phone'), '0501234567');
+  await user.type(screen.getByLabelText('Password'), 'correct-horse');
   return user;
 }
 
@@ -42,7 +42,7 @@ describe('SignupPage', () => {
 
     expect(screen.getByText('Please enter your name')).toBeInTheDocument();
     expect(screen.getByText('Please enter a valid email address')).toBeInTheDocument();
-    expect(screen.getByText('Please enter a valid phone number (9–15 digits)')).toBeInTheDocument();
+    expect(screen.getByText('Please enter a valid phone number (10 digits, numbers only)')).toBeInTheDocument();
     expect(screen.getByText('Password must be at least 8 characters')).toBeInTheDocument();
     expect(screen.getByLabelText('Email')).toHaveAttribute('aria-invalid', 'true');
     expect(screen.getByLabelText('Email')).toHaveAccessibleDescription('Please enter a valid email address');
@@ -62,7 +62,7 @@ describe('SignupPage', () => {
       expect.objectContaining({ method: 'POST', credentials: 'same-origin' }),
     );
     const sent = JSON.parse(fetchMock.mock.calls[0]![1].body);
-    expect(sent).toEqual({ name: 'Dana Levi', email: 'dana@example.com', phone: '050-123-4567', password: 'correct horse' });
+    expect(sent).toEqual({ name: 'Dana Levi', email: 'dana@example.com', phone: '0501234567', password: 'correct-horse' });
   });
 
   // AC2

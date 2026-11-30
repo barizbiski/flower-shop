@@ -32,7 +32,7 @@ export function SignupForm({ values, errors, submitting, onFieldChange, onSubmit
         onChange={onFieldChange('phone')}
         error={errors.phone}
         autoComplete="tel"
-        placeholder="050-123-4567"
+        placeholder="0501234567"
       />
       <TextField
         id="password"

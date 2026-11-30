@@ -34,7 +34,7 @@ describe('POST /api/auth/register', () => {
 
     expect(res.status).toBe(201);
     expect(res.body).toEqual({
-      user: { id: expect.any(String), name: 'Dana Levi', email: 'dana.levi@example.com', phone: '+972501234567' },
+      user: { id: expect.any(String), name: 'Dana Levi', email: 'dana.levi@example.com', phone: '0501234567' },
     });
     expect(accessCookie(res)).toBeDefined();
 

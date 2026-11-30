@@ -11,8 +11,10 @@ export const REGISTER_MESSAGES = {
   ...CREDENTIAL_MESSAGES,
   nameRequired: 'Please enter your name',
   nameTooLong: `Name must be ${NAME_MAX_LENGTH} characters or fewer`,
-  phoneInvalid: 'Please enter a valid phone number (9–15 digits)',
+  nameInvalid: 'Name can contain only letters, with a single space between words',
+  phoneInvalid: 'Please enter a valid phone number (10 digits, numbers only)',
   passwordTooShort: `Password must be at least ${PASSWORD_MIN_LENGTH} characters`,
+  passwordHasSpaces: 'Password cannot contain spaces',
   emailTaken: 'An account with this email already exists',
 } as const;
 
