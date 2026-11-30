@@ -24,3 +24,4 @@ Catalog" and "Filters (budget, color) + Product Pages" features.
 | [2026-11-29-cms-setup](specs/2026-11-29-cms-setup/spec.md) | shaped | feat/catalog/cms-setup |
 | [2026-11-29-browse](specs/2026-11-29-browse/spec.md) | in-progress | feat/catalog/browse |
 | [2026-11-29-filters](specs/2026-11-29-filters/spec.md) | in-progress | feat/catalog/filters |
+| [2026-11-30-images](specs/2026-11-30-images/spec.md) | shaped | feat/catalog/images |
