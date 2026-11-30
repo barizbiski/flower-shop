@@ -1,7 +1,18 @@
 // Minimal Directus REST client for the dev scripts in this folder (no dependencies).
 // Signs in with the admin from the root .env (same defaults as docker-compose.yml).
 
+import { readFile } from 'node:fs/promises';
+import { basename, extname } from 'node:path';
+
 export const DIRECTUS_URL = process.env.DIRECTUS_URL ?? 'http://localhost:8055';
+
+/** Image types the scripts upload (see directus/images/README.md). */
+export const MIME_TYPES = {
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+};
 
 /** Collections owned by the catalog (see directus/schema/snapshot.yaml). */
 export const CATALOG_COLLECTIONS = [
@@ -34,13 +45,15 @@ export async function connect() {
 
 export function client(token) {
   async function request(method, path, body) {
+    const isForm = body instanceof FormData;
     const res = await fetch(`${DIRECTUS_URL}${path}`, {
       method,
       headers: {
-        'content-type': 'application/json',
+        // fetch sets the multipart boundary itself for FormData bodies.
+        ...(isForm ? {} : { 'content-type': 'application/json' }),
         ...(token ? { authorization: `Bearer ${token}` } : {}),
       },
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
     });
     const text = await res.text();
     const json = text ? JSON.parse(text) : null;
@@ -56,6 +69,17 @@ export function client(token) {
     post: (path, body) => request('POST', path, body),
     patch: (path, body) => request('PATCH', path, body),
     delete: (path, body) => request('DELETE', path, body),
+    /**
+     * Uploads a local file to Directus (POST /files). `fields` (e.g. title, folder) go before the file,
+     * as Directus requires. Returns the created directus_files item.
+     */
+    upload: async (filePath, fields = {}) => {
+      const form = new FormData();
+      for (const [key, value] of Object.entries(fields)) form.append(key, value);
+      const type = MIME_TYPES[extname(filePath).toLowerCase()] ?? 'application/octet-stream';
+      form.append('file', new Blob([await readFile(filePath)], { type }), basename(filePath));
+      return request('POST', '/files', form);
+    },
   };
 }
 

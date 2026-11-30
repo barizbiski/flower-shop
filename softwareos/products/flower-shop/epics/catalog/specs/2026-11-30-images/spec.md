@@ -1,7 +1,7 @@
 # Images — demo bouquet images from the repo into Directus
 
 > Epic: ../../epic.md
-> Status: shaped
+> Status: in-progress
 > Branch: feat/catalog/images
 > Covers: directus/images/**, directus/scripts/images.mjs, directus/scripts/seed.mjs (demo catalog data), package.json (cms:images)
 
@@ -41,8 +41,9 @@ Serves the brief's "owner manages images" by giving the catalog real images and 
   BOUQUETS = demo `BQ` with slugs from names; contents from `stems` with quantities by size (quantity is
   required); `published`, stock 10; `sky-blue` stock 0; keep `spring-draft`. Delete legacy dev slugs
   (bouquets `classic-red-roses`, `pink-birthday-mix`, `white-welcome`, `sunny-thanks`; colors `pink`,
-  `yellow`; occasions `romance`, `new-baby`, `thank-you`) — their contents/junction rows first if needed.
-  Still idempotent upsert by slug.
+  `yellow`; occasions `romance`, `new-baby`, `thank-you`); all their relations cascade on delete.
+  Still idempotent upsert by slug: bouquets are only created (admin edits survive a re-seed), while colors and
+  occasions are refreshed so existing `red`/`white` take the demo names and swatches.
 - **Sync (`directus/scripts/images.mjs`):** add `upload(path, fields)` to `client.mjs` (multipart via
   Node `FormData` + `Blob`, admin token). Ensure folder `repo-images`; key each file by title
   `<slug>/<filename>` within that folder to skip already-uploaded files; set `cover_image` only when null and
@@ -72,3 +73,4 @@ Serves the brief's "owner manages images" by giving the catalog real images and 
 | Date | Author | Type | Change | Ref |
 |---|---|---|---|---|
 | 2026-11-30 | barizbiski | created | Initial shaping | — |
+| 2026-11-30 | barizbiski | change | Seed refreshes colors/occasions by slug (existing `red`/`white` kept old names otherwise) | T3 |

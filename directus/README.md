@@ -35,10 +35,11 @@ Then, once per fresh database:
 ```bash
 npm run cms:apply    # create the catalog collections from the snapshot
 npm run cms:access   # Owner role + public read permissions
-npm run cms:seed     # optional: dev sample data (5 bouquets, one draft, one sold out)
+npm run cms:seed     # optional: the demo catalog (18 bouquets + one hidden draft, one sold out)
+npm run cms:images   # optional: load the bouquet photos from directus/images/ (run after cms:seed)
 ```
 
-All three are safe to re-run.
+All four are safe to re-run.
 
 ## Create the owner's user
 
@@ -75,6 +76,11 @@ The site shows **Sold out** when `stock` is 0.
 Images are stored on the `directus_uploads` Docker volume, so they survive container restarts. They're served from
 `/assets/<id>` with on-the-fly transforms, e.g. `/assets/<id>?width=400`. Moving to S3-compatible storage
 later needs only `STORAGE_*` configuration.
+
+The dev bouquet photos are kept in the repo under [`images/`](images/README.md), one folder per bouquet slug
+(`cover.jpg` → cover, other files → gallery). `npm run cms:images` uploads new files into the Directus folder
+`repo-images` and links them, but only to bouquets whose cover or gallery is still empty, so a photo changed in
+the admin is never overwritten. To add a photo: drop it into `images/<slug>/` and run `npm run cms:images`.
 
 ## Tests
 

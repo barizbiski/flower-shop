@@ -31,7 +31,7 @@ specs:
       - /bouquets?budget=&color= (query params)
   - folder: 2026-11-30-images
     slug: images
-    status: shaped
+    status: in-progress
     branch: feat/catalog/images
     covers:
       - directus/images/**
