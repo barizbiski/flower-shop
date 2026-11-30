@@ -1,0 +1,1636 @@
+version: 1
+directus: 11.9.3
+vendor: postgres
+collections:
+  - collection: bouquet_contents
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      collapse: open
+      collection: bouquet_contents
+      color: null
+      display_template: '{{quantity}} × {{flower_name}}'
+      group: null
+      hidden: true
+      icon: spa
+      item_duplication_fields: null
+      note: null
+      preview_url: null
+      singleton: false
+      sort: null
+      sort_field: sort
+      translations: null
+      unarchive_value: null
+      versioning: false
+    schema:
+      name: bouquet_contents
+  - collection: bouquets
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: status
+      archive_value: archived
+      collapse: open
+      collection: bouquets
+      color: null
+      display_template: '{{name}}'
+      group: null
+      hidden: false
+      icon: local_florist
+      item_duplication_fields: null
+      note: null
+      preview_url: null
+      singleton: false
+      sort: null
+      sort_field: sort
+      translations: null
+      unarchive_value: draft
+      versioning: false
+    schema:
+      name: bouquets
+  - collection: bouquets_colors
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      collapse: open
+      collection: bouquets_colors
+      color: null
+      display_template: null
+      group: null
+      hidden: true
+      icon: import_export
+      item_duplication_fields: null
+      note: null
+      preview_url: null
+      singleton: false
+      sort: null
+      sort_field: null
+      translations: null
+      unarchive_value: null
+      versioning: false
+    schema:
+      name: bouquets_colors
+  - collection: bouquets_files
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      collapse: open
+      collection: bouquets_files
+      color: null
+      display_template: null
+      group: null
+      hidden: true
+      icon: import_export
+      item_duplication_fields: null
+      note: null
+      preview_url: null
+      singleton: false
+      sort: null
+      sort_field: null
+      translations: null
+      unarchive_value: null
+      versioning: false
+    schema:
+      name: bouquets_files
+  - collection: bouquets_occasions
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      collapse: open
+      collection: bouquets_occasions
+      color: null
+      display_template: null
+      group: null
+      hidden: true
+      icon: import_export
+      item_duplication_fields: null
+      note: null
+      preview_url: null
+      singleton: false
+      sort: null
+      sort_field: null
+      translations: null
+      unarchive_value: null
+      versioning: false
+    schema:
+      name: bouquets_occasions
+  - collection: colors
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      collapse: open
+      collection: colors
+      color: null
+      display_template: '{{name}}'
+      group: null
+      hidden: false
+      icon: palette
+      item_duplication_fields: null
+      note: null
+      preview_url: null
+      singleton: false
+      sort: null
+      sort_field: null
+      translations: null
+      unarchive_value: null
+      versioning: false
+    schema:
+      name: colors
+  - collection: occasions
+    meta:
+      accountability: all
+      archive_app_filter: true
+      archive_field: null
+      archive_value: null
+      collapse: open
+      collection: occasions
+      color: null
+      display_template: '{{name}}'
+      group: null
+      hidden: false
+      icon: celebration
+      item_duplication_fields: null
+      note: null
+      preview_url: null
+      singleton: false
+      sort: null
+      sort_field: null
+      translations: null
+      unarchive_value: null
+      versioning: false
+    schema:
+      name: occasions
+fields:
+  - collection: bouquet_contents
+    field: id
+    type: integer
+    meta:
+      collection: bouquet_contents
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      sort: 1
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: bouquet_contents
+      data_type: integer
+      default_value: nextval('bouquet_contents_id_seq'::regclass)
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: false
+      is_unique: true
+      is_indexed: false
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: true
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: bouquet_contents
+    field: bouquet
+    type: integer
+    meta:
+      collection: bouquet_contents
+      conditions: null
+      display: null
+      display_options: null
+      field: bouquet
+      group: null
+      hidden: true
+      interface: select-dropdown-m2o
+      note: null
+      options: null
+      readonly: false
+      required: false
+      sort: 2
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: bouquet
+      table: bouquet_contents
+      data_type: integer
+      default_value: null
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: false
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: bouquets
+      foreign_key_column: id
+  - collection: bouquet_contents
+    field: flower_name
+    type: string
+    meta:
+      collection: bouquet_contents
+      conditions: null
+      display: null
+      display_options: null
+      field: flower_name
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: true
+      sort: 3
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: flower_name
+      table: bouquet_contents
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: bouquet_contents
+    field: quantity
+    type: integer
+    meta:
+      collection: bouquet_contents
+      conditions: null
+      display: null
+      display_options: null
+      field: quantity
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: true
+      sort: 4
+      special: null
+      translations: null
+      validation:
+        _and:
+          - quantity:
+              _gte: 1
+      validation_message: Quantity must be at least 1
+      width: half
+    schema:
+      name: quantity
+      table: bouquet_contents
+      data_type: integer
+      default_value: 1
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: false
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: bouquet_contents
+    field: sort
+    type: integer
+    meta:
+      collection: bouquet_contents
+      conditions: null
+      display: null
+      display_options: null
+      field: sort
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: false
+      sort: 5
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: sort
+      table: bouquet_contents
+      data_type: integer
+      default_value: null
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: bouquets
+    field: id
+    type: integer
+    meta:
+      collection: bouquets
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      sort: 1
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: bouquets
+      data_type: integer
+      default_value: nextval('bouquets_id_seq'::regclass)
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: false
+      is_unique: true
+      is_indexed: false
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: true
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: bouquets
+    field: status
+    type: string
+    meta:
+      collection: bouquets
+      conditions: null
+      display: labels
+      display_options: null
+      field: status
+      group: null
+      hidden: false
+      interface: select-dropdown
+      note: null
+      options:
+        choices:
+          - text: Draft
+            value: draft
+          - text: Published
+            value: published
+          - text: Archived
+            value: archived
+      readonly: false
+      required: true
+      sort: 2
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: status
+      table: bouquets
+      data_type: character varying
+      default_value: draft
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: bouquets
+    field: sort
+    type: integer
+    meta:
+      collection: bouquets
+      conditions: null
+      display: null
+      display_options: null
+      field: sort
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: false
+      sort: 3
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: sort
+      table: bouquets
+      data_type: integer
+      default_value: null
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: bouquets
+    field: name
+    type: string
+    meta:
+      collection: bouquets
+      conditions: null
+      display: null
+      display_options: null
+      field: name
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: true
+      sort: 4
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: name
+      table: bouquets
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: bouquets
+    field: slug
+    type: string
+    meta:
+      collection: bouquets
+      conditions: null
+      display: null
+      display_options: null
+      field: slug
+      group: null
+      hidden: false
+      interface: input
+      note: 'URL-safe: lowercase letters, digits and hyphens'
+      options: null
+      readonly: false
+      required: true
+      sort: 5
+      special: null
+      translations: null
+      validation:
+        _and:
+          - slug:
+              _regex: ^[a-z0-9]+(-[a-z0-9]+)*$
+      validation_message: Invalid value
+      width: half
+    schema:
+      name: slug
+      table: bouquets
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: true
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: bouquets
+    field: description
+    type: text
+    meta:
+      collection: bouquets
+      conditions: null
+      display: null
+      display_options: null
+      field: description
+      group: null
+      hidden: false
+      interface: input-multiline
+      note: null
+      options: null
+      readonly: false
+      required: false
+      sort: 6
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: description
+      table: bouquets
+      data_type: text
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: bouquets
+    field: price
+    type: decimal
+    meta:
+      collection: bouquets
+      conditions: null
+      display: null
+      display_options: null
+      field: price
+      group: null
+      hidden: false
+      interface: input
+      note: Price in ILS
+      options: null
+      readonly: false
+      required: true
+      sort: 7
+      special: null
+      translations: null
+      validation:
+        _and:
+          - price:
+              _gt: 0
+      validation_message: Price must be greater than 0
+      width: half
+    schema:
+      name: price
+      table: bouquets
+      data_type: numeric
+      default_value: null
+      max_length: null
+      numeric_precision: 10
+      numeric_scale: 2
+      is_nullable: false
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: bouquets
+    field: stock
+    type: integer
+    meta:
+      collection: bouquets
+      conditions: null
+      display: null
+      display_options: null
+      field: stock
+      group: null
+      hidden: false
+      interface: input
+      note: Units in stock. 0 shows the bouquet as Sold out.
+      options: null
+      readonly: false
+      required: true
+      sort: 8
+      special: null
+      translations: null
+      validation:
+        _and:
+          - stock:
+              _gte: 0
+      validation_message: Stock cannot be negative
+      width: half
+    schema:
+      name: stock
+      table: bouquets
+      data_type: integer
+      default_value: 0
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: false
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: bouquets
+    field: cover_image
+    type: uuid
+    meta:
+      collection: bouquets
+      conditions: null
+      display: null
+      display_options: null
+      field: cover_image
+      group: null
+      hidden: false
+      interface: file-image
+      note: null
+      options: null
+      readonly: false
+      required: false
+      sort: 9
+      special:
+        - file
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: cover_image
+      table: bouquets
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: directus_files
+      foreign_key_column: id
+  - collection: bouquets
+    field: contents
+    type: alias
+    meta:
+      collection: bouquets
+      conditions: null
+      display: null
+      display_options: null
+      field: contents
+      group: null
+      hidden: false
+      interface: list-o2m
+      note: null
+      options:
+        template: '{{quantity}} × {{flower_name}}'
+      readonly: false
+      required: false
+      sort: 10
+      special:
+        - o2m
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+  - collection: bouquets
+    field: gallery
+    type: alias
+    meta:
+      collection: bouquets
+      conditions: null
+      display: null
+      display_options: null
+      field: gallery
+      group: null
+      hidden: false
+      interface: files
+      note: null
+      options: {}
+      readonly: false
+      required: false
+      sort: 11
+      special:
+        - files
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+  - collection: bouquets
+    field: colors
+    type: alias
+    meta:
+      collection: bouquets
+      conditions: null
+      display: null
+      display_options: null
+      field: colors
+      group: null
+      hidden: false
+      interface: list-m2m
+      note: null
+      options:
+        template: '{{colors_id.name}}'
+      readonly: false
+      required: false
+      sort: 12
+      special:
+        - m2m
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+  - collection: bouquets
+    field: occasions
+    type: alias
+    meta:
+      collection: bouquets
+      conditions: null
+      display: null
+      display_options: null
+      field: occasions
+      group: null
+      hidden: false
+      interface: list-m2m
+      note: null
+      options:
+        template: '{{occasions_id.name}}'
+      readonly: false
+      required: false
+      sort: 13
+      special:
+        - m2m
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+  - collection: bouquets_colors
+    field: id
+    type: integer
+    meta:
+      collection: bouquets_colors
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      sort: 1
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: bouquets_colors
+      data_type: integer
+      default_value: nextval('bouquets_colors_id_seq'::regclass)
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: false
+      is_unique: true
+      is_indexed: false
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: true
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: bouquets_colors
+    field: bouquets_id
+    type: integer
+    meta:
+      collection: bouquets_colors
+      conditions: null
+      display: null
+      display_options: null
+      field: bouquets_id
+      group: null
+      hidden: true
+      interface: null
+      note: null
+      options: null
+      readonly: false
+      required: false
+      sort: 2
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: bouquets_id
+      table: bouquets_colors
+      data_type: integer
+      default_value: null
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: bouquets
+      foreign_key_column: id
+  - collection: bouquets_colors
+    field: colors_id
+    type: integer
+    meta:
+      collection: bouquets_colors
+      conditions: null
+      display: null
+      display_options: null
+      field: colors_id
+      group: null
+      hidden: true
+      interface: null
+      note: null
+      options: null
+      readonly: false
+      required: false
+      sort: 3
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: colors_id
+      table: bouquets_colors
+      data_type: integer
+      default_value: null
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: colors
+      foreign_key_column: id
+  - collection: bouquets_files
+    field: id
+    type: integer
+    meta:
+      collection: bouquets_files
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      sort: 1
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: bouquets_files
+      data_type: integer
+      default_value: nextval('bouquets_files_id_seq'::regclass)
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: false
+      is_unique: true
+      is_indexed: false
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: true
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: bouquets_files
+    field: bouquets_id
+    type: integer
+    meta:
+      collection: bouquets_files
+      conditions: null
+      display: null
+      display_options: null
+      field: bouquets_id
+      group: null
+      hidden: true
+      interface: null
+      note: null
+      options: null
+      readonly: false
+      required: false
+      sort: 2
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: bouquets_id
+      table: bouquets_files
+      data_type: integer
+      default_value: null
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: bouquets
+      foreign_key_column: id
+  - collection: bouquets_files
+    field: directus_files_id
+    type: uuid
+    meta:
+      collection: bouquets_files
+      conditions: null
+      display: null
+      display_options: null
+      field: directus_files_id
+      group: null
+      hidden: true
+      interface: null
+      note: null
+      options: null
+      readonly: false
+      required: false
+      sort: 3
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: directus_files_id
+      table: bouquets_files
+      data_type: uuid
+      default_value: null
+      max_length: null
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: directus_files
+      foreign_key_column: id
+  - collection: bouquets_occasions
+    field: id
+    type: integer
+    meta:
+      collection: bouquets_occasions
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      sort: 1
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: bouquets_occasions
+      data_type: integer
+      default_value: nextval('bouquets_occasions_id_seq'::regclass)
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: false
+      is_unique: true
+      is_indexed: false
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: true
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: bouquets_occasions
+    field: bouquets_id
+    type: integer
+    meta:
+      collection: bouquets_occasions
+      conditions: null
+      display: null
+      display_options: null
+      field: bouquets_id
+      group: null
+      hidden: true
+      interface: null
+      note: null
+      options: null
+      readonly: false
+      required: false
+      sort: 2
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: bouquets_id
+      table: bouquets_occasions
+      data_type: integer
+      default_value: null
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: bouquets
+      foreign_key_column: id
+  - collection: bouquets_occasions
+    field: occasions_id
+    type: integer
+    meta:
+      collection: bouquets_occasions
+      conditions: null
+      display: null
+      display_options: null
+      field: occasions_id
+      group: null
+      hidden: true
+      interface: null
+      note: null
+      options: null
+      readonly: false
+      required: false
+      sort: 3
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: occasions_id
+      table: bouquets_occasions
+      data_type: integer
+      default_value: null
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: occasions
+      foreign_key_column: id
+  - collection: colors
+    field: id
+    type: integer
+    meta:
+      collection: colors
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      sort: 1
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: colors
+      data_type: integer
+      default_value: nextval('colors_id_seq'::regclass)
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: false
+      is_unique: true
+      is_indexed: false
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: true
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: colors
+    field: name
+    type: string
+    meta:
+      collection: colors
+      conditions: null
+      display: null
+      display_options: null
+      field: name
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: true
+      sort: 2
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: name
+      table: colors
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: colors
+    field: slug
+    type: string
+    meta:
+      collection: colors
+      conditions: null
+      display: null
+      display_options: null
+      field: slug
+      group: null
+      hidden: false
+      interface: input
+      note: 'URL-safe: lowercase letters, digits and hyphens'
+      options: null
+      readonly: false
+      required: true
+      sort: 3
+      special: null
+      translations: null
+      validation:
+        _and:
+          - slug:
+              _regex: ^[a-z0-9]+(-[a-z0-9]+)*$
+      validation_message: Invalid value
+      width: half
+    schema:
+      name: slug
+      table: colors
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: true
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: colors
+    field: hex
+    type: string
+    meta:
+      collection: colors
+      conditions: null
+      display: null
+      display_options: null
+      field: hex
+      group: null
+      hidden: false
+      interface: input
+      note: '#RRGGBB swatch'
+      options: null
+      readonly: false
+      required: false
+      sort: 4
+      special: null
+      translations: null
+      validation:
+        _and:
+          - hex:
+              _regex: ^#[0-9A-Fa-f]{6}$
+      validation_message: Invalid value
+      width: half
+    schema:
+      name: hex
+      table: colors
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: true
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: occasions
+    field: id
+    type: integer
+    meta:
+      collection: occasions
+      conditions: null
+      display: null
+      display_options: null
+      field: id
+      group: null
+      hidden: true
+      interface: input
+      note: null
+      options: null
+      readonly: true
+      required: false
+      sort: 1
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: full
+    schema:
+      name: id
+      table: occasions
+      data_type: integer
+      default_value: nextval('occasions_id_seq'::regclass)
+      max_length: null
+      numeric_precision: 32
+      numeric_scale: 0
+      is_nullable: false
+      is_unique: true
+      is_indexed: false
+      is_primary_key: true
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: true
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: occasions
+    field: name
+    type: string
+    meta:
+      collection: occasions
+      conditions: null
+      display: null
+      display_options: null
+      field: name
+      group: null
+      hidden: false
+      interface: input
+      note: null
+      options: null
+      readonly: false
+      required: true
+      sort: 2
+      special: null
+      translations: null
+      validation: null
+      validation_message: null
+      width: half
+    schema:
+      name: name
+      table: occasions
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: false
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+  - collection: occasions
+    field: slug
+    type: string
+    meta:
+      collection: occasions
+      conditions: null
+      display: null
+      display_options: null
+      field: slug
+      group: null
+      hidden: false
+      interface: input
+      note: 'URL-safe: lowercase letters, digits and hyphens'
+      options: null
+      readonly: false
+      required: true
+      sort: 3
+      special: null
+      translations: null
+      validation:
+        _and:
+          - slug:
+              _regex: ^[a-z0-9]+(-[a-z0-9]+)*$
+      validation_message: Invalid value
+      width: half
+    schema:
+      name: slug
+      table: occasions
+      data_type: character varying
+      default_value: null
+      max_length: 255
+      numeric_precision: null
+      numeric_scale: null
+      is_nullable: false
+      is_unique: true
+      is_indexed: false
+      is_primary_key: false
+      is_generated: false
+      generation_expression: null
+      has_auto_increment: false
+      foreign_key_table: null
+      foreign_key_column: null
+relations:
+  - collection: bouquet_contents
+    field: bouquet
+    related_collection: bouquets
+    meta:
+      junction_field: null
+      many_collection: bouquet_contents
+      many_field: bouquet
+      one_allowed_collections: null
+      one_collection: bouquets
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: contents
+      sort_field: sort
+    schema:
+      table: bouquet_contents
+      column: bouquet
+      foreign_key_table: bouquets
+      foreign_key_column: id
+      constraint_name: bouquet_contents_bouquet_foreign
+      on_update: NO ACTION
+      on_delete: CASCADE
+  - collection: bouquets
+    field: cover_image
+    related_collection: directus_files
+    meta:
+      junction_field: null
+      many_collection: bouquets
+      many_field: cover_image
+      one_allowed_collections: null
+      one_collection: directus_files
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: null
+      sort_field: null
+    schema:
+      table: bouquets
+      column: cover_image
+      foreign_key_table: directus_files
+      foreign_key_column: id
+      constraint_name: bouquets_cover_image_foreign
+      on_update: NO ACTION
+      on_delete: SET NULL
+  - collection: bouquets_colors
+    field: bouquets_id
+    related_collection: bouquets
+    meta:
+      junction_field: colors_id
+      many_collection: bouquets_colors
+      many_field: bouquets_id
+      one_allowed_collections: null
+      one_collection: bouquets
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: colors
+      sort_field: null
+    schema:
+      table: bouquets_colors
+      column: bouquets_id
+      foreign_key_table: bouquets
+      foreign_key_column: id
+      constraint_name: bouquets_colors_bouquets_id_foreign
+      on_update: NO ACTION
+      on_delete: CASCADE
+  - collection: bouquets_colors
+    field: colors_id
+    related_collection: colors
+    meta:
+      junction_field: bouquets_id
+      many_collection: bouquets_colors
+      many_field: colors_id
+      one_allowed_collections: null
+      one_collection: colors
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: null
+      sort_field: null
+    schema:
+      table: bouquets_colors
+      column: colors_id
+      foreign_key_table: colors
+      foreign_key_column: id
+      constraint_name: bouquets_colors_colors_id_foreign
+      on_update: NO ACTION
+      on_delete: CASCADE
+  - collection: bouquets_files
+    field: bouquets_id
+    related_collection: bouquets
+    meta:
+      junction_field: directus_files_id
+      many_collection: bouquets_files
+      many_field: bouquets_id
+      one_allowed_collections: null
+      one_collection: bouquets
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: gallery
+      sort_field: null
+    schema:
+      table: bouquets_files
+      column: bouquets_id
+      foreign_key_table: bouquets
+      foreign_key_column: id
+      constraint_name: bouquets_files_bouquets_id_foreign
+      on_update: NO ACTION
+      on_delete: CASCADE
+  - collection: bouquets_files
+    field: directus_files_id
+    related_collection: directus_files
+    meta:
+      junction_field: bouquets_id
+      many_collection: bouquets_files
+      many_field: directus_files_id
+      one_allowed_collections: null
+      one_collection: directus_files
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: null
+      sort_field: null
+    schema:
+      table: bouquets_files
+      column: directus_files_id
+      foreign_key_table: directus_files
+      foreign_key_column: id
+      constraint_name: bouquets_files_directus_files_id_foreign
+      on_update: NO ACTION
+      on_delete: CASCADE
+  - collection: bouquets_occasions
+    field: bouquets_id
+    related_collection: bouquets
+    meta:
+      junction_field: occasions_id
+      many_collection: bouquets_occasions
+      many_field: bouquets_id
+      one_allowed_collections: null
+      one_collection: bouquets
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: occasions
+      sort_field: null
+    schema:
+      table: bouquets_occasions
+      column: bouquets_id
+      foreign_key_table: bouquets
+      foreign_key_column: id
+      constraint_name: bouquets_occasions_bouquets_id_foreign
+      on_update: NO ACTION
+      on_delete: CASCADE
+  - collection: bouquets_occasions
+    field: occasions_id
+    related_collection: occasions
+    meta:
+      junction_field: bouquets_id
+      many_collection: bouquets_occasions
+      many_field: occasions_id
+      one_allowed_collections: null
+      one_collection: occasions
+      one_collection_field: null
+      one_deselect_action: nullify
+      one_field: null
+      sort_field: null
+    schema:
+      table: bouquets_occasions
+      column: occasions_id
+      foreign_key_table: occasions
+      foreign_key_column: id
+      constraint_name: bouquets_occasions_occasions_id_foreign
+      on_update: NO ACTION
+      on_delete: CASCADE
