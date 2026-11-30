@@ -15,6 +15,7 @@
     "cms:apply": "docker compose exec -T directus npx directus schema apply --yes /directus/schema/snapshot.yaml",
     "cms:access": "node --env-file-if-exists=.env directus/scripts/access.mjs",
     "cms:seed": "node --env-file-if-exists=.env directus/scripts/seed.mjs",
+    "cms:images": "node --env-file-if-exists=.env directus/scripts/images.mjs",
     "cms:test": "node --env-file-if-exists=.env --test --test-concurrency=1 directus/tests/"
   },
   "devDependencies": {
