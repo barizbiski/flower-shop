@@ -22,3 +22,4 @@ Catalog" and "Filters (budget, color) + Product Pages" features.
 | Spec | Status | Branch |
 |---|---|---|
 | [2026-11-29-cms-setup](specs/2026-11-29-cms-setup/spec.md) | shaped | feat/catalog/cms-setup |
+| [2026-11-29-browse](specs/2026-11-29-browse/spec.md) | in-progress | feat/catalog/browse |
