@@ -1,0 +1,23 @@
+# Bouquet Catalog
+
+> Product: ../../mission.md
+> Status: planning
+> Created: 2026-11-29 · Roles planned: PM, Tech
+
+## Summary
+
+Shoppers who already know what they want can browse the florist-designed ready-made bouquets, narrow
+them by budget and color, and open a product page with images, price, what's inside and which
+occasions it suits. Catalog content (bouquets, prices, stock, images) is managed by the owner in
+Directus, which also serves it to the web client. Delivers the roadmap's MVP "Ready-made Bouquet
+Catalog" and "Filters (budget, color) + Product Pages" features.
+
+## Documents
+
+- [Product brief](product-brief.md)
+- [Tech plan](tech-plan.md)
+
+## Specs
+
+| Spec | Status | Branch |
+|---|---|---|
