@@ -28,4 +28,4 @@
 
 ## Verification
 
-- [ ] T11 Run QA against acceptance criteria (qa skill)
+- [x] T11 Run QA against acceptance criteria (qa skill)
