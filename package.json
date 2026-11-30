@@ -10,7 +10,12 @@
     "dev": "concurrently -n backend,frontend -c magenta,green \"npm run dev -w apps/backend\" \"npm run dev -w apps/frontend\"",
     "test": "npm test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "build": "npm run build --workspaces --if-present"
+    "build": "npm run build --workspaces --if-present",
+    "cms:snapshot": "docker compose exec -T directus npx directus schema snapshot --yes /directus/schema/snapshot.yaml",
+    "cms:apply": "docker compose exec -T directus npx directus schema apply --yes /directus/schema/snapshot.yaml",
+    "cms:access": "node --env-file-if-exists=.env directus/scripts/access.mjs",
+    "cms:seed": "node --env-file-if-exists=.env directus/scripts/seed.mjs",
+    "cms:test": "node --env-file-if-exists=.env --test --test-concurrency=1 directus/tests/"
   },
   "devDependencies": {
     "concurrently": "^9.1.2",

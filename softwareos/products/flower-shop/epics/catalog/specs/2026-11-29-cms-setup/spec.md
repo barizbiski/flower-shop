@@ -1,9 +1,9 @@
 # CMS setup — Directus for the bouquet catalog
 
 > Epic: ../../epic.md
-> Status: shaped
+> Status: in-progress
 > Branch: feat/catalog/cms-setup
-> Covers: docker-compose.yml, directus/**, .env.example, Directus admin (:8055)
+> Covers: docker-compose.yml, directus/**, .env.example, package.json (cms:* scripts), Directus admin (:8055), Postgres schema cms
 
 ## Overview
 
@@ -35,7 +35,7 @@ Shaped on the planning branch `feat/catalog/cms/spec`; implementation happens on
    settings, roles or other users.
 4. AC4: An unauthenticated (public) request:
    - can read only `published` bouquets, limited to an allow-listed set of fields (including `stock`),
-     plus colors, occasions and bouquet image files;
+     plus colors, occasions, and image files by id (display metadata only; only the owner uploads files);
    - doesn't get draft or archived bouquets back;
    - has every create, update and delete rejected.
 5. AC5: An image uploaded in the admin is served from `/assets/<id>` and supports transforms (e.g.
@@ -53,20 +53,26 @@ Shaped on the planning branch `feat/catalog/cms/spec`; implementation happens on
 ## Technical Approach
 
 - Add a `directus` service to `docker-compose.yml`:
-  - a pinned `directus/directus` 11.x image that depends on `db` and maps port 8055;
-  - an uploads volume;
-  - configuration through env: `DB_*` pointing at `db:5432/flower_shop`, `KEY`, `SECRET`,
+  - a pinned `directus/directus:11.9.3` image that maps port 8055;
+  - an uploads volume, and `directus/schema/` mounted for the snapshot;
+  - configuration through env: `DB_*` pointing at `db:5432/flower_shop`, `DB_SEARCH_PATH=cms`, `SECRET`,
     `ADMIN_EMAIL`/`ADMIN_PASSWORD`, `PUBLIC_URL`, `CORS_ENABLED`, `CORS_ORIGIN` and `STORAGE_LOCATIONS=local`.
-- Build the schema in the admin, then export it with `directus schema snapshot` to `directus/snapshot.yaml`.
-  Add npm scripts `cms:snapshot` and `cms:apply`, which run the CLI inside the container.
-- Roles and policies:
-  - **Owner:** CRUD on the catalog collections and file upload; no admin access.
-  - **Public:** read-only, with the item permission filter `status = published` on `bouquets` and a field allowlist.
-- **Table ownership:** Directus owns the catalog collections, and node-pg-migrate keeps `users`, `sessions` and
-  `pgmigrations`. Those tables are never configured as Directus collections, and no non-admin role gets
-  permissions on them.
-- **Dev data:** a dev-only seed script (`directus/seed/`, using `@directus/sdk` with an admin token from env)
-  loads a handful of sample colors, occasions and bouquets.
+  A one-off `cms-schema` service creates the `cms` Postgres schema before Directus starts.
+- **Table ownership:** Directus lives in its own Postgres schema `cms` in the same database, and
+  node-pg-migrate keeps `public` (`users`, `sessions`, `pgmigrations`). Directus can't see `public` at all.
+  This is required, not just tidy: a snapshot applied where Directus sees other tables deletes them
+  (confirmed with a dry run during implementation).
+- **Schema:** built through the Directus API and exported with `directus schema snapshot` to
+  `directus/schema/snapshot.yaml`. The npm scripts `cms:snapshot` and `cms:apply` run the CLI inside the container.
+- **Roles and permissions** are data, not schema, so the snapshot doesn't carry them. `directus/scripts/access.mjs`
+  (`npm run cms:access`) sets them up idempotently:
+  - **Owner:** CRUD on the catalog collections and files; app access without admin access.
+  - **Public:** read-only, with the permission filter `status = published` on `bouquets` (and on contents and
+    junction rows through their bouquet) and a field allowlist.
+- **Dev data:** a dev-only seed script (`directus/scripts/seed.mjs`, `npm run cms:seed`) signs in as the admin
+  from env and loads 4 colors, 4 occasions and 5 bouquets (one draft, one sold out). The scripts use plain
+  `fetch` through a small client in `directus/scripts/client.mjs`, so no dependency is added.
+- **Tests:** `npm run cms:test` runs `directus/tests/` with the Node test runner against the local Directus.
 - **Images:** Directus local storage on a Docker volume; S3-compatible storage later needs a config change only.
 - Update `architecture.md` to describe the Directus component, the data flow and the owner workflow.
 
@@ -88,3 +94,4 @@ Shaped on the planning branch `feat/catalog/cms/spec`; implementation happens on
 | Date | Author | Type | Change | Ref |
 |---|---|---|---|---|
 | 2026-11-29 | barizbiski | created | Initial shaping | — |
+| 2026-11-29 | barizbiski | change | Implementation: Directus in its own `cms` Postgres schema (a snapshot apply would delete `public` tables otherwise); snapshot at `directus/schema/snapshot.yaml`; roles/permissions via `access.mjs`; plain `fetch` instead of `@directus/sdk`; public reads image files by id (metadata only), AC4 reworded; Covers extended with package.json cms:* scripts and schema `cms` | T1–T12 |

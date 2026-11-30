@@ -1,5 +1,6 @@
-# Local Postgres for dev and tests (required).
+# Local Postgres for dev and tests (required), plus Directus for the bouquet catalog.
 # After `docker compose up -d`, set DATABASE_URL in apps/backend/.env (see .env.example).
+# Directus settings come from a root .env next to this file (see the Directus section of .env.example).
 services:
   db:
     image: postgres:16
@@ -13,5 +14,49 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
 
+  # One-off: creates the `cms` Postgres schema Directus lives in, so it never sees the node-pg-migrate
+  # tables in `public` (users, sessions, pgmigrations). Idempotent; safe on an existing volume.
+  cms-schema:
+    image: postgres:16
+    depends_on:
+      - db
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:-change-me-locally}
+    command: >
+      sh -c 'until pg_isready -h db -U flower -d flower_shop -q; do sleep 1; done;
+             psql -h db -U flower -d flower_shop -v ON_ERROR_STOP=1 -c "CREATE SCHEMA IF NOT EXISTS cms"'
+    restart: "no"
+
+  # Catalog CMS: owns the catalog collections in the `cms` schema of the same database (see directus/README.md).
+  directus:
+    image: directus/directus:11.9.3
+    depends_on:
+      cms-schema:
+        condition: service_completed_successfully
+    ports:
+      - "8055:8055"
+    environment:
+      DB_CLIENT: pg
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: flower_shop
+      DB_USER: flower
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-change-me-locally}
+      # Directus creates and reads tables only in `cms`; `public` stays node-pg-migrate's.
+      DB_SEARCH_PATH: cms
+      SECRET: ${DIRECTUS_SECRET:-change-me-locally-directus-secret}
+      ADMIN_EMAIL: ${DIRECTUS_ADMIN_EMAIL:-admin@example.com}
+      ADMIN_PASSWORD: ${DIRECTUS_ADMIN_PASSWORD:-change-me-locally}
+      PUBLIC_URL: ${DIRECTUS_PUBLIC_URL:-http://localhost:8055}
+      CORS_ENABLED: "true"
+      CORS_ORIGIN: ${WEB_ORIGIN:-http://localhost:5173}
+      STORAGE_LOCATIONS: local
+      STORAGE_LOCAL_ROOT: ./uploads
+    volumes:
+      - directus_uploads:/directus/uploads
+      # Committed schema snapshot, read and written by `npm run cms:apply` / `npm run cms:snapshot`.
+      - ./directus/schema:/directus/schema
+
 volumes:
   pgdata:
+  directus_uploads:
