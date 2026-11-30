@@ -4,10 +4,11 @@ import { App } from './App';
 import { mockFetch, TEST_USER } from './test/helpers';
 
 describe('App', () => {
-  it('renders the home page', async () => {
+  it('opens the bouquet catalog at /', async () => {
     mockFetch(401, { error: { code: 'UNAUTHENTICATED', message: 'Not logged in' } });
     render(<App />);
-    expect(screen.getByRole('heading', { name: /choose the occasion/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /designed by florists/i })).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/bouquets');
     expect(await screen.findByRole('button', { name: 'Log in or open account menu' })).toBeInTheDocument();
   });
 
