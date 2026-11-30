@@ -1,15 +1,17 @@
 import type { Bouquet } from '@flower-shop/shared';
 import { readItems } from '@directus/sdk';
 import { cms } from '../../lib/cms/cms';
+import type { BouquetFilter } from './filters/filters.utils';
 
 /**
- * Every bouquet the public role can see, in the owner's order. Draft and archived bouquets are
- * filtered out by Directus itself (public policy `status = published`), not here. Every requested
- * field is within that role's allowlist.
+ * Every bouquet the public role can see, in the owner's order, narrowed by `filter` (the shopper's
+ * budget and color) when given. Draft and archived bouquets are filtered out by Directus itself
+ * (public policy `status = published`), not here. Every requested field is within that role's allowlist.
  */
-export async function fetchBouquets(): Promise<Bouquet[]> {
+export async function fetchBouquets(filter?: BouquetFilter): Promise<Bouquet[]> {
   const rows = await cms.request(
     readItems('bouquets', {
+      ...(filter && { filter }),
       fields: [
         'id',
         'slug',

@@ -4,4 +4,5 @@ import type { Bouquet } from '@flower-shop/shared';
 export type BouquetsState =
   | { status: 'loading' }
   | { status: 'error' }
-  | { status: 'ready'; bouquets: Bouquet[] };
+  /** `refreshing`: these are the previous filter's bouquets while the new filter loads. */
+  | { status: 'ready'; bouquets: Bouquet[]; refreshing: boolean };
